@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bir Dakika Bakar Mısın?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Arka Plan Canlı Animasyon */
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cam Efektli Kart */
+        .card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.125);
+            border-radius: 20px;
+            padding: 35px 25px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* İlerleme Çubuğu */
+        .progress-container {
+            width: 100%;
+            background-color: rgba(255,255,255,0.1);
+            height: 6px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            transition: width 0.4s ease;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Soruların Tek Tek Gelmesi İçin Animasyon */
+        .step {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.4s ease;
+        }
+
+        .step.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 90px;
+        }
+
+        /* Butonlar */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            max-width: 90px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Formspree Linkini Buraya Yapıştıracaksın -->
+    <form id="quizForm" action="https://formspree.io/f/https://https://formspree.io/f/xaqrdnny" method="POST">
+        
+        <!-- Giriş Ekranı -->
+        <div class="step active">
+            <h1>SELAM TANIŞMAK İSTER MİSİN? ✨</h1>
+            <p style="text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 25px; line-height: 1.6;">
+                Klasik tanışma cümlelerini bir kenara bıraktım. Sana özel birkaç küçük soru hazırladım, cevaplamak ister misin?
+            </p>
+            <button type="button" class="btn-next" onclick="nextStep()">Başlayalım 🚀</button>
+        </div>
+
+        <!-- Soru 1 -->
+        <div class="step">
+            <label for="name">1. Adın ve Soyadın nedir?</label>
+            <input type="text" id="name" name="Ad Soyad" required placeholder="İsmini yazabilirsin...">
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Geri</button>
+                <button type="button" class="btn-next" onclick="nextStep()">Devam Et ✨</button>
+            </div>
+        </div>
+
+        <!-- Soru 2 -->
+        <div class="step">
+            <label for="age">2. Kaç yaşındasın?</label>
+            <input type="number" id="age" name="Yaş" required placeholder="Örn: 17">
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Geri</button>
+                <button type="button" class="btn-next" onclick="nextStep()">Devam Et ✨</button>
+            </div>
+        </div>
+
+        <!-- Soru 3 -->
+        <div class="step">
+            <label for="hobbies">3. Genelde günün nasıl geçer, neleri yapmayı seversin?</label>
+            <textarea id="hobbies" name="Hobiler" placeholder="Müzik, diziler, gezmek, hobilerin..."></textarea>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Geri</button>
+                <button type="button" class="btn-next" onclick="nextStep()">Devam Et ✨</button>
+            </div>
+        </div>
+
+        <!-- Soru 4 -->
+        <div class="step">
+            <label for="words">4. Kendini 3 kelimeyle tanımlayacak olsan bunlar ne olurdu?</label>
+            <input type="text" id="words" name="3 Kelime" placeholder="Örn: Eğlenceli, inatçı, meraklı">
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Geri</button>
+                <button type="button" class="btn-next" onclick="nextStep()">Devam Et ✨</button>
+            </div>
+        </div>
+
+        <!-- Soru 5 -->
+        <div class="step">
+            <label for="first_thought">5. Bu siteyi ilk açtığında ne düşündün?</label>
+            <textarea id="first_thought" name="İlk Düşüncesi" placeholder="Dürüst olabilirsin :)"></textarea>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Geri</button>
+                <button type="button" class="btn-next" onclick="nextStep()">Devam Et ✨</button>
+            </div>
+        </div>
+
+        <!-- Soru 6 -->
+        <div class="step">
+            <label for="question">6. Son olarak, bana sormak istediğin bir şey var mı?</label>
+            <textarea id="question" name="Sana Sorduğu Soru" placeholder="Aklına takılan ne varsa sorabilirsin..."></textarea>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Geri</button>
+                <button type="submit" class="btn-next">Gönder 📩</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll(".step");
+    const progressBar = document.getElementById("progressBar");
+
+    function updateSteps() {
+        steps.forEach((step, index) => {
+            if (index === currentStep) {
+                step.classList.add("active");
+            } else {
+                step.classList.remove("active");
+            }
+        });
+
+        // Üstteki İlerleme Çubuğunu Güncelle
+        const progressPercentage = (currentStep / (steps.length - 1)) * 100;
+        progressBar.style.width = progressPercentage + "%";
+    }
+
+    function nextStep() {
+        // İsim ve yaş alanlarını boş bırakmasını engelleme
+        if (currentStep === 1) {
+            const nameVal = document.getElementById("name").value.trim();
+            if (!nameVal) { alert("Lütfen önce adını yazar mısın? :)"); return; }
+        }
+        if (currentStep === 2) {
+            const ageVal = document.getElementById("age").value.trim();
+            if (!ageVal) { alert("Lütfen yaşını yazar mısın? :)"); return; }
+        }
+
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            updateSteps();
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 0) {
+            currentStep--;
+            updateSteps();
+        }
+    }
+</script>
+
+</body>
+</html>
